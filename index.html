@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinema Projector Pro — Next Level</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#060b14;--panel:#0d1828;--panel2:#091221;--line:#1d3350;
+  --text:#e6f2ff;--mute:#8aa5c6;--amber:#5cc8ff;--gold:#f5b942;--red:#ff6b6b;--ok:#7ee787;
+  --theme-accent:#5cc8ff;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Sinhala","Iskoola Pota",system-ui,sans-serif}
+body{min-height:100vh}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem;margin:0;letter-spacing:.02em}
+h2{font-size:1rem;margin:0 0 .5rem;font-weight:600;color:var(--amber);display:flex;align-items:center;gap:8px}
+p.s{margin:0 0 .8rem;color:var(--mute);font-size:.82rem;line-height:1.45}
+#setup{max-width:1120px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--amber);padding-bottom:12px;margin-bottom:20px}
+header .sub{color:var(--mute);font-size:.88rem}
+.badge{background:#13253f;border:1px solid var(--amber);color:var(--amber);font-size:.72rem;padding:2px 8px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card.wide{grid-column:1/-1}
+.drop{display:block;border:2px dashed var(--line);border-radius:6px;padding:15px;text-align:center;cursor:pointer;color:var(--mute);font-size:.86rem;transition:border-color .15s,color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--amber);color:var(--text);background:#0f2036}
+.drop b{color:var(--amber)}
+input[type=file]{display:none}
+ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+li{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:.84rem}
+li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li button{padding:2px 8px;font-size:.78rem}
+button,.btn{background:#13253f;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:7px 13px;font:inherit;font-size:.84rem;cursor:pointer;transition:border-color .15s,background .15s}
+button:hover:not(:disabled){border-color:var(--amber);background:#1a3154}
+button:disabled{opacity:.38;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button.go{background:var(--amber);color:#04111f;border-color:var(--amber);font-weight:700;font-size:1.05rem;padding:13px 28px}
+button.go.sec{background:#13253f;color:var(--amber);border-color:var(--amber)}
+button.sm{padding:4px 9px;font-size:.78rem}
+button.danger{border-color:#6e2b2b;color:#ff9a9a}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0}
+.row label{font-size:.86rem;min-width:165px;color:#d6e6fa}
+input[type=number],input[type=text],input[type=time],select,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font:inherit;font-size:.86rem}
+input[type=number]{width:66px}
+input[type=text],textarea{min-width:210px;flex:1}
+textarea{resize:vertical;min-height:72px;width:100%}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--amber)}
+.big{font-family:Georgia,serif;font-size:1.35rem;color:var(--amber);min-width:82px;text-align:right}
+.status{margin-top:8px;font-size:.84rem;color:var(--ok);min-height:1.1em}
+.status.mute{color:var(--mute)}
+.status.err{color:var(--red)}
+.foot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.keys{text-align:center;color:var(--mute);font-size:.78rem;margin-top:14px;line-height:1.9}
+kbd{background:#13253f;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:.76rem}
+.im-list{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--amber);color:var(--text);padding:4px 10px;border-radius:99px;font-size:.82rem;font-variant-numeric:tabular-nums}
+.chip button{padding:0 5px;border:0;background:transparent;color:var(--red);font-size:.9rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.split{grid-template-columns:1fr}}
+.hint{color:var(--mute);font-size:.78rem}
+
+.poster-preview-wrap{display:flex;align-items:center;gap:12px;margin-top:8px}
+#posterThumb{width:64px;height:96px;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:none;background:#000}
+.swatch{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);vertical-align:middle;margin-left:6px}
+
+/* Dual Screen Booth Bar */
+#boothStatus{display:none;background:#10243d;border:1px solid var(--amber);border-radius:8px;padding:12px 16px;margin-bottom:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#boothStatus.on{display:flex}
+#boothStatus .info{font-size:.88rem}
+#boothStatus .info b{color:var(--amber)}
+
+/* Theatre Stage */
+#stage{position:fixed;inset:0;background:#000;display:none;z-index:20;cursor:none;overflow:hidden}
+#stage.on{display:block}
+#stage.ui{cursor:default}
+#videoWrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+#stage video{width:100%;height:100%;object-fit:contain;background:#000;display:none;transition:filter .15s}
+#stage video.show{display:block}
+#stage video::cue{background:rgba(0,0,0,.72);color:#fff;font-size:1.15em}
+#stage.ar-fill video{object-fit:cover}
+#stage.ar-16-9 video{width:100%;max-width:177.78vh;height:100%;max-height:56.25vw;object-fit:cover}
+#stage.ar-21-9 video{width:100%;max-width:233.33vh;height:100%;max-height:42.85vw;object-fit:cover}
+#stage.ar-4-3 video{width:100%;max-width:133.33vh;height:100%;max-height:75vw;object-fit:cover}
+
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 26px;background:linear-gradient(#000d,#0000);display:flex;gap:10px;align-items:center;flex-wrap:wrap;opacity:0;transition:opacity .28s;pointer-events:none;z-index:8}
+#stage.ui #hud{opacity:1;pointer-events:auto}
+#hud .ph{flex:1;min-width:180px;font-size:.92rem;color:var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud button,#hud select{background:#091221cc;font-size:.78rem;padding:5px 9px}
+
+#cd{position:absolute;right:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:#000c;border:1px solid var(--amber);border-radius:6px;padding:10px 18px;text-align:right;display:none;z-index:6}
+#cd small{display:block;color:var(--mute);font-size:.74rem}
+#cd b{font-family:Georgia,serif;font-size:2rem;color:var(--amber);font-weight:400;font-variant-numeric:tabular-nums}
+
+#curtain{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#000 center/cover no-repeat;gap:10px;padding:24px;z-index:2}
+#curtain.show{display:flex}
+#curtain .scrim{position:absolute;inset:0;background:rgba(0,0,0,.62);z-index:0}
+#curtain>*:not(.scrim){position:relative;z-index:1}
+#curtain .t{font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,3.8rem);color:var(--amber);text-shadow:0 2px 16px #000}
+#curtain .c{font-family:Georgia,serif;font-size:clamp(3.2rem,12vw,8rem);font-variant-numeric:tabular-nums;color:var(--text);text-shadow:0 2px 18px #000}
+#curtain .d{color:#d9e8ff;font-size:clamp(.95rem,2vw,1.25rem);text-shadow:0 1px 10px #000;max-width:720px}
+
+/* Cinematic End Screen */
+#endScreen{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  overflow:hidden;z-index:5;background:#05070d;padding:clamp(20px,5vw,60px);
+}
+#endScreen.show{display:flex;animation:fadeInEnd 1.4s ease forwards}
+@keyframes fadeInEnd{from{opacity:0}to{opacity:1}}
+#endBg{
+  position:absolute;inset:-24px;background:#070b12 center/cover no-repeat;
+  filter:blur(32px) brightness(.38) saturate(1.25);transform:scale(1.08);z-index:0;
+}
+#endVignette{
+  position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.22) 0%,rgba(0,0,0,.86) 100%);
+}
+.end-card{
+  position:relative;z-index:2;display:flex;align-items:center;gap:clamp(24px,4.5vw,56px);
+  max-width:1040px;width:100%;
+  background:rgba(8,12,20,.48);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  padding:clamp(22px,3.5vw,42px);
+  box-shadow:0 28px 80px rgba(0,0,0,.78), 0 0 60px var(--theme-glow, rgba(92,200,255,.18));
+}
+.end-poster-box{flex:0 0 auto;width:clamp(170px,26vw,300px)}
+#endPosterImg{
+  width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;
+  box-shadow:0 18px 46px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.16);
+  display:none;
+}
+.end-poster-placeholder{
+  width:100%;aspect-ratio:2/3;border-radius:10px;
+  background:linear-gradient(145deg,#10192b,#060b14);
+  border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;color:var(--theme-accent);
+}
+.end-info{flex:1;text-align:left;min-width:0}
+.end-kicker{
+  font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--theme-accent);margin-bottom:10px;font-weight:700;
+}
+.end-title{
+  font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4.4vw,3.4rem);
+  margin:0 0 10px;color:#fff;line-height:1.12;
+  text-shadow:0 4px 20px rgba(0,0,0,.7);
+}
+.end-meta{
+  font-size:.92rem;color:rgba(235,244,255,.78);margin-bottom:18px;letter-spacing:.04em;
+}
+.end-divider{
+  width:64px;height:3px;border-radius:2px;background:var(--theme-accent);margin-bottom:18px;
+  box-shadow:0 0 14px var(--theme-accent);
+}
+.end-desc{
+  font-size:clamp(.95rem,1.65vw,1.15rem);line-height:1.7;
+  color:rgba(240,246,255,.9);margin:0 0 24px;white-space:pre-wrap;
+}
+.end-foot{font-size:.84rem;color:rgba(220,234,255,.55);letter-spacing:.08em}
+@media(max-width:720px){
+  .end-card{flex-direction:column;text-align:center}
+  .end-info{text-align:center}
+  .end-divider{margin:0 auto 18px}
+  .end-poster-box{width:170px}
+}
+
+/* Film Leader Countdown */
+#leader{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#111;z-index:3}
+#leader.show{display:flex}
+.leader-ring{width:min(52vmin,360px);height:min(52vmin,360px);border:6px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle,#222 0%,#111 70%)}
+.leader-ring::before,.leader-ring::after{content:"";position:absolute;background:rgba(255,255,255,.35)}
+.leader-ring::before{width:100%;height:2px;left:0;top:50%}
+.leader-ring::after{height:100%;width:2px;top:0;left:50%}
+#leaderNum{font-family:Georgia,serif;font-size:min(28vmin,190px);color:#f5f5f5;font-weight:700;z-index:1}
+
+#bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:#0a1424f0;border-top:1px solid var(--line);opacity:0;transition:opacity .28s;pointer-events:none;z-index:8}
+#stage.ui #bar{opacity:1;pointer-events:auto}
+#seek{width:100%;display:block;margin:0;height:14px;accent-color:var(--amber);cursor:pointer}
+#seek:disabled{opacity:.45;cursor:default}
+.ctl{display:flex;align-items:center;height:50px}
+.ctl button{height:50px;width:48px;border:0;border-right:1px solid var(--line);border-radius:0;background:#13253f;font-size:1.05rem;padding:0}
+.ctl button:hover{background:#1c3659}
+.ctl .sp{flex:1}
+.tm{padding:0 14px;font-variant-numeric:tabular-nums;font-size:.9rem}
+.tm i{color:var(--mute);font-style:normal;padding:0 4px}
+.vl{display:flex;align-items:center;gap:6px;padding:0 12px;font-size:.82rem}
+#vol{width:92px;min-width:0}
+@media(max-width:640px){.ctl button{width:40px}.tm{padding:0 6px;font-size:.78rem}#vol{width:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* =========================================================
+   NEXT-LEVEL AFTER EFFECTS STYLE CINEMATIC SCENE
+   (Used for BOTH Intro Pre-Film Countdown & Intermission)
+   ========================================================= */
+#imScene{
+  position:absolute;inset:0;display:none;overflow:hidden;background:#02040a;
+  z-index:3;--ac:#5cc8ff;--mo:1;--cs:75vh;
+  perspective:1200px;
+}
+#imScene.show{display:block;animation:scMasterIn 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes scMasterIn{from{opacity:0;filter:brightness(1.8) blur(10px)}to{opacity:1;filter:none}}
+
+/* Parallax camera rig driven by JS mouse/idle drift */
+.sc-rig{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform:translate3d(var(--px,0px),var(--py,0px),0) rotateY(var(--rx,0deg)) rotateX(var(--ry,0deg));
+  transition:transform .25s ease-out;
+}
+.sc-bg{
+  position:absolute;inset:-8%;background:center/cover no-repeat;
+  filter:brightness(.55) saturate(1.25) contrast(1.08);
+  animation:scDrift 22s ease-in-out infinite alternate;
+  transform:translateZ(-120px) scale(1.16);
+}
+@keyframes scDrift{
+  from{transform:translateZ(-120px) scale(1.14) translate(calc(-1.5%*var(--mo)),calc(.9%*var(--mo)))}
+  to{transform:translateZ(-120px) scale(calc(1.14 + .1*var(--mo))) translate(calc(1.5%*var(--mo)),calc(-1.1%*var(--mo)))}
+}
+
+/* Volumetric Godfather / Anamorphic Light Rays */
+.sc-rays{
+  position:absolute;inset:-30%;pointer-events:none;mix-blend-mode:screen;opacity:.38;
+  background:
+    conic-gradient(from 200deg at 50% -10%, transparent 0deg, var(--ac) 12deg, transparent 26deg, transparent 48deg, var(--ac) 62deg, transparent 78deg, transparent 105deg, var(--ac) 120deg, transparent 140deg);
+  filter:blur(26px);
+  animation:scRaysSwing 16s ease-in-out infinite alternate;
+}
+@keyframes scRaysSwing{from{transform:rotate(-8deg) scale(1.05)}to{transform:rotate(8deg) scale(1.18)}}
+
+/* Anamorphic horizontal lens flare */
+.sc-flare{
+  position:absolute;left:-20%;right:-20%;top:46%;height:3px;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent 0%,var(--ac) 35%,#ffffff 50%,var(--ac) 65%,transparent 100%);
+  box-shadow:0 0 28px 6px var(--ac);opacity:.45;
+  animation:scFlareSweep 7s ease-in-out infinite alternate;
+}
+@keyframes scFlareSweep{
+  from{transform:translateX(-12%) scaleY(.8);opacity:.22}
+  to{transform:translateX(12%) scaleY(1.8);opacity:.62}
+}
+
+#scFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* Film grain + scanline subtle analog texture */
+.sc-grain{
+  position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.08;mix-blend-mode:overlay;
+  background-image:repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,.35) 0, rgba(255,255,255,0) 2px);
+  background-size:6px 6px;
+}
+
+.sc-leak{
+  position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(ellipse at 18% 100%,var(--ac) 0%,transparent 52%),
+    radial-gradient(ellipse at 82% 0%,var(--ac) 0%,transparent 48%);
+  opacity:.28;animation:scLeak 6.5s ease-in-out infinite alternate;
+}
+@keyframes scLeak{to{opacity:calc(.28 + .26*var(--mo));transform:scale(1.08) translateX(2%)}}
+
+.sc-vig{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.88) 100%);
+}
+
+/* Cinema letterbox bars for After Effects framing */
+.sc-bar{position:absolute;left:0;right:0;height:6.5vh;background:#000;z-index:6;pointer-events:none;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.sc-bar.top{top:0;transform:translateY(-100%)}
+.sc-bar.bot{bottom:0;transform:translateY(100%)}
+#imScene.show .sc-bar{transform:translateY(0)}
+
+/* Character cutouts with depth & rim lighting */
+.sc-chars{position:absolute;bottom:0;height:var(--cs);max-width:46%;display:flex;align-items:flex-end;z-index:3;transform:translateZ(40px)}
+.sc-chars.l{left:1%}.sc-chars.r{right:1%;justify-content:flex-end}
+.sc-chars .ch{height:100%;margin:0 -2.5vh;animation:chInL 1.3s cubic-bezier(.16,1,.3,1) both}
+.sc-chars.r .ch{animation-name:chInR}
+.sc-chars .ch img{
+  height:100%;width:auto;display:block;transform-origin:50% 100%;
+  filter:drop-shadow(0 0 26px var(--ac)) drop-shadow(0 20px 32px #000) contrast(1.06);
+  animation:chFloat 5s ease-in-out infinite alternate;
+}
+@keyframes chInL{from{opacity:0;transform:translateX(-28vw) scale(.94)}to{opacity:1;transform:none}}
+@keyframes chInR{from{opacity:0;transform:translateX(28vw) scale(.94)}to{opacity:1;transform:none}}
+@keyframes chFloat{
+  0%{transform:translateY(0) rotate(calc(-.6deg*var(--mo))) scale(1)}
+  100%{transform:translateY(calc(-1.8vh*var(--mo))) rotate(calc(.6deg*var(--mo))) scale(calc(1 + .025*var(--mo)))}
+}
+
+/* Centerpiece HUD Ring + Glowing Timer */
+.sc-center{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(90px);
+  z-index:4;display:flex;flex-direction:column;align-items:center;gap:2.2vh;text-align:center;
+  pointer-events:none;
+}
+.sc-kicker{
+  font-size:clamp(.72rem,1.4vw,.95rem);letter-spacing:.38em;text-transform:uppercase;
+  color:var(--ac);font-weight:700;text-shadow:0 0 18px var(--ac);
+  animation:scTitleIn 1s .15s both;
+}
+.sc-title{
+  font-family:Georgia,serif;font-size:clamp(1.3rem,3.6vw,2.9rem);letter-spacing:.22em;text-transform:uppercase;color:#fff;
+  text-shadow:0 0 28px var(--ac),0 4px 16px #000;
+  animation:scTitleIn 1.2s .3s both;
+}
+@keyframes scTitleIn{from{opacity:0;letter-spacing:.55em;filter:blur(6px)}to{opacity:1;filter:none}}
+
+.sc-ring-wrap{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:clamp(220px,34vmin,360px);height:clamp(220px,34vmin,360px);
+}
+.sc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sc-svg .rot-slow{transform-origin:150px 150px;animation:spinCW 18s linear infinite}
+.sc-svg .rot-rev{transform-origin:150px 150px;animation:spinCCW 11s linear infinite}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+#scProgress{transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 10px var(--ac))}
+
+.sc-timer{
+  position:relative;z-index:2;padding:1.8vh 3vw;border-radius:24px;
+  background:radial-gradient(circle at center,rgba(14,26,64,.62) 0%,rgba(4,8,20,.84) 100%);
+  box-shadow:0 0 calc(38px*var(--mo)) rgba(0,0,0,.7),inset 0 0 24px rgba(255,255,255,.06);
+  animation:scPulse 2.4s ease-in-out infinite alternate;
+}
+@keyframes scPulse{to{transform:scale(calc(1 + .035*var(--mo)))}}
+#scTimer{
+  font-family:Georgia,serif;font-weight:700;
+  font-size:clamp(3rem,9.5vw,6.8rem);
+  font-variant-numeric:tabular-nums;color:#fff;
+  text-shadow:0 0 26px var(--ac),0 0 6px #fff;
+  line-height:1;
+}
+.sc-sub{
+  color:#e3efff;font-size:clamp(.9rem,1.8vw,1.18rem);letter-spacing:.08em;
+  text-shadow:0 2px 12px #000;animation:scTitleIn 1.4s .55s both;
+}
+/* Custom Footer */
+footer.app-footer{
+  position:relative;
+  margin-top:40px;
+  padding:20px 16px 26px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--mute);
+  font-size:.92rem;
+}
+footer.app-footer .footer-center{
+  letter-spacing:.08em;
+  color:var(--amber);
+  font-weight:600;
+}
+footer.app-footer .footer-right{
+  position:absolute;
+  right:16px;
+  bottom:8px;
+  font-size:.78rem;
+  color:var(--mute);
+}
+@media(max-width:600px){
+  footer.app-footer .footer-right{
+    position:static;
+    display:block;
+    text-align:right;
+    margin-top:10px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="setup">
+  <header>
+    <div>
+      <h1>🎬 Cinema Projector <span class="badge">Pro Next-Level</span></h1>
+      <div class="sub">After-Effects style Intro &amp; Intermission scenes • Volumetric rays, SVG progress ring, dual-screen &amp; poster theme matching</div>
+    </div>
+    <div class="row" style="margin:0">
+      <button class="sm" id="btnResetSettings">Reset saved settings</button>
+    </div>
+  </header>
+
+  <div id="boothStatus">
+    <div class="info">📡 <b>Projector Window Connected</b> — <span id="remotePhase">Idle</span> | <span id="remoteTime">00:00:00 / 00:00:00</span></div>
+    <div class="row" style="margin:0">
+      <button class="sm" id="rPlay">⏯ Play/Pause</button>
+      <button class="sm" id="rIm">⏸ Intermission</button>
+      <button class="sm" id="rSkip">⏭ Skip</button>
+      <button class="sm danger" id="rStop">■ Stop</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- 1. Film & Subtitles -->
+    <section class="card wide">
+      <h2>1. Main Film &amp; Subtitles</h2>
+      <div class="split">
+        <div>
+          <label class="drop" id="dropFilm" for="fFilm">
+            <input type="file" id="fFilm" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv,.ogv">
+            <b>Choose main film</b> or drag here (mp4 / webm / mov)
+          </label>
+          <div class="status" id="filmName"></div>
+        </div>
+        <div>
+          <label class="drop" id="dropSub" for="fSub">
+            <input type="file" id="fSub" accept=".srt,.vtt,text/vtt">
+            <b>Optional Subtitle file</b> (.srt / .vtt)
+          </label>
+          <div class="status mute" id="subName">No subtitle loaded</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pre-show -->
+    <section class="card">
+      <h2>2. Pre-show (Before the film)</h2>
+      <p class="s">Ads, trailers, and music videos play in order before the main feature.</p>
+      <label class="drop" id="dropPre" for="fPre"><input type="file" id="fPre" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv,.ogv" multiple><b>Add pre-show videos</b></label>
+      <ul id="lPre"></ul>
+    </section>
+
+    <!-- 3. Intermission Media & BGM -->
+    <section class="card">
+      <h2>3. Intermission Media &amp; Music</h2>
+      <p class="s">Play looping videos during breaks, or leave empty to show the cinematic scene with optional background music.</p>
+      <label class="drop" id="dropMid" for="fMid"><input type="file" id="fMid" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv,.ogv" multiple><b>Add intermission videos</b></label>
+      <ul id="lMid"></ul>
+      <div class="row" style="margin-top:12px">
+        <label class="drop" id="dropBgm" for="fBgm" style="flex:1;padding:10px">
+          <input type="file" id="fBgm" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+          <b>Optional Intermission BGM</b> (.mp3 / .wav)
+        </label>
+      </div>
+      <div class="status mute" id="bgmName">No background music loaded</div>
+    </section>
+
+    <!-- 4. Countdown Music & Pre-Film Intro Countdown -->
+    <section class="card wide">
+      <h2>4. Pre-Film Intro Countdown &amp; Music</h2>
+      <p class="s">චිත්‍රපටය පටන් ගන්න කලින් Intermission එකේ වගේම After-Effects style animated countdown එකක් පෙන්වනවා. එයට කැමති MP3/WAV music file එකක් upload කරන්න හෝ built-in cinematic audio භාවිතා කරන්න.</p>
+      <div class="split">
+        <div>
+          <label class="drop" id="dropCdMusic" for="fCdMusic" style="padding:11px">
+            <input type="file" id="fCdMusic" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+            <b>Upload Custom Countdown Music</b> (.mp3 / .wav)
+          </label>
+          <div class="status mute" id="cdMusicName">Using built-in cinematic countdown audio</div>
+        </div>
+        <div>
+          <div class="row">
+            <label style="min-width:auto"><input type="checkbox" id="introCdOn" checked> Pre-film Intro Countdown</label>
+            <input type="number" id="introCdSec" min="3" max="120" value="10" style="width:62px"> <span class="hint">sec</span>
+            <button class="sm" type="button" id="btnPreviewIntro">👁 Preview Intro</button>
+          </div>
+          <div class="row">
+            <label style="min-width:auto"><input type="checkbox" id="cdMusicOn" checked> Enable countdown music</label>
+            <button class="sm" type="button" id="btnTestCdMusic">♪ Preview</button>
+          </div>
+          <div class="row">
+            <label for="cdMusicMode" style="min-width:110px">Audio source</label>
+            <select id="cdMusicMode">
+              <option value="auto">Custom file (if loaded), else Built-in</option>
+              <option value="synth">Built-in Cinematic Pulse &amp; Chime</option>
+              <option value="file">Custom file only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Intermission Schedule -->
+    <section class="card wide">
+      <h2>5. Intermission Schedule (Multiple Supported)</h2>
+      <div class="row">
+        <label><input type="checkbox" id="imOn" checked> Enable intermission(s)</label>
+        <button class="sm" id="btnAuto50" type="button" disabled>⚡ Auto 50% (Midpoint)</button>
+        <button class="sm" id="btnClearIm" type="button">Clear list</button>
+      </div>
+      <div class="row">
+        <label for="h">Add break at film time</label>
+        <input type="number" id="h" min="0" max="9" value="0"> h
+        <input type="number" id="m" min="0" max="59" value="45"> min
+        <input type="number" id="s" min="0" max="59" value="0"> s
+        <button class="sm" id="btnAddIm" type="button">+ Add break</button>
+      </div>
+      <div class="im-list" id="imList"></div>
+      <div class="row" style="margin-top:12px">
+        <label for="dur">Intermission length</label>
+        <input type="range" id="dur" min="1" max="30" step="1" value="5">
+        <span class="big" id="durv">5 min</span>
+      </div>
+      <div class="row">
+        <label for="end">When break time is up</label>
+        <select id="end">
+          <option value="clip">Let current clip finish, then resume film</option>
+          <option value="cut">Cut clip exactly on time and resume film</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="pad">Resume countdown</label>
+        <input type="number" id="pad" min="0" max="30" value="5"> seconds
+        <label for="fd" style="min-width:auto;margin-left:14px">Fade in/out</label>
+        <input type="number" id="fd" min="0" max="10" step="0.5" value="2"> s
+      </div>
+    </section>
+
+    <!-- 6. Cinematic End Screen -->
+    <section class="card wide">
+      <h2>6. Cinematic End Screen (Film Poster &amp; Description)</h2>
+      <p class="s">After the film ends, display the poster alongside a short description. The screen background, glow, and accent colors automatically match the poster's dominant theme color.</p>
+      <div class="split">
+        <div>
+          <label class="drop" id="dropPoster" for="fPoster" style="padding:12px">
+            <input type="file" id="fPoster" accept="image/*">
+            <b>Upload Film Poster</b> (JPG / PNG / WebP)
+          </label>
+          <div class="poster-preview-wrap">
+            <img id="posterThumb" alt="Poster preview">
+            <div>
+              <div class="status mute" id="posterName" style="margin-top:0">No poster uploaded</div>
+              <div class="hint" id="themeInfo">Detected theme color: <span class="swatch" id="themeSwatch" style="background:#5cc8ff"></span> <span id="themeHex">#5cc8ff</span></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="sm" type="button" id="btnPreviewEnd">👁 Preview End Screen</button>
+          </div>
+        </div>
+        <div>
+          <div class="row" style="margin-top:0">
+            <label for="endTitleInput" style="min-width:110px">Film Title</label>
+            <input type="text" id="endTitleInput" placeholder="e.g. Interstellar">
+          </div>
+          <div class="row">
+            <label for="endMetaInput" style="min-width:110px">Year / Genre</label>
+            <input type="text" id="endMetaInput" placeholder="e.g. 2014 • Sci-Fi • Drama • 169 min">
+          </div>
+          <div class="row" style="align-items:flex-start">
+            <label for="endDescInput" style="min-width:110px;padding-top:6px">Description</label>
+            <textarea id="endDescInput" placeholder="Write a short synopsis, director's note, or thank-you message…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Next-Level Cinematic Scene (Intro & Intermission) -->
+    <section class="card wide">
+      <h2>9. Next-Level Cinematic Scene (After Effects Style)</h2>
+      <p class="s">Background + දෙපැත්තේ චරිත + volumetric light rays + anamorphic lens flare + SVG circular progress ring + glowing ember particles. චරිත සඳහා background අයින් කළ <b>transparent PNG</b> භාවිතා කරන්න.</p>
+      <div class="split">
+        <div>
+          <label class="drop" id="dropImBg" for="fImBg"><input type="file" id="fImBg" accept="image/*"><b>Background image</b></label>
+          <div class="status mute" id="imBgName">Not set (poster / curtain image භාවිතා වේ)</div>
+          <label class="drop" id="dropImL" for="fImL" style="margin-top:10px"><input type="file" id="fImL" accept="image/*" multiple><b>Left characters</b></label>
+          <ul id="lImL"></ul>
+          <label class="drop" id="dropImR" for="fImR" style="margin-top:10px"><input type="file" id="fImR" accept="image/*" multiple><b>Right characters</b></label>
+          <ul id="lImR"></ul>
+        </div>
+        <div>
+          <div class="row"><label><input type="checkbox" id="imSceneOn" checked> Enable cinematic scene</label></div>
+          <div class="row"><label for="imMotion">Motion intensity</label><input type="range" id="imMotion" min="0" max="2" step="0.1" value="1"></div>
+          <div class="row"><label for="imCharSize">Character size</label><input type="range" id="imCharSize" min="40" max="95" step="1" value="75"></div>
+          <div class="row"><label><input type="checkbox" id="imParticles" checked> Ember particles &amp; depth sparks</label></div>
+          <div class="row"><label><input type="checkbox" id="imRays" checked> Volumetric light rays &amp; lens flare</label></div>
+          <div class="row"><button class="sm" type="button" id="btnPreviewScene">👁 Preview Intermission Scene</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Audio & Picture Calibration -->
+    <section class="card">
+      <h2>7. Audio &amp; Picture Controls</h2>
+      <div class="row">
+        <label for="volFilm">Main film volume</label>
+        <input type="range" id="volFilm" min="0" max="1" step="0.05" value="1">
+        <span class="hint" id="volFilmV">100%</span>
+      </div>
+      <div class="row">
+        <label for="volAd">Ads / Music / BGM vol</label>
+        <input type="range" id="volAd" min="0" max="1" step="0.05" value="0.7">
+        <span class="hint" id="volAdV">70%</span>
+      </div>
+      <div class="row">
+        <label for="aspect">Aspect ratio</label>
+        <select id="aspect">
+          <option value="auto">Auto (Original)</option>
+          <option value="16-9">16:9 Widescreen</option>
+          <option value="21-9">21:9 Cinemascope</option>
+          <option value="4-3">4:3 Classic</option>
+          <option value="fill">Fill Screen (Crop)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="bright">Brightness</label>
+        <input type="range" id="bright" min="0.5" max="1.6" step="0.05" value="1">
+        <span class="hint" id="brightV">100%</span>
+      </div>
+      <div class="row">
+        <label for="contrast">Contrast</label>
+        <input type="range" id="contrast" min="0.5" max="1.6" step="0.05" value="1">
+        <span class="hint" id="contrastV">100%</span>
+      </div>
+    </section>
+
+    <!-- 8. Branding, Leader & Auto-Start Schedule -->
+    <section class="card">
+      <h2>8. Screen Branding &amp; Auto-Start</h2>
+      <div class="row">
+        <label for="txtStart">Start / Intro title</label>
+        <input type="text" id="txtStart" value="The Feature Presentation">
+      </div>
+      <div class="row">
+        <label for="txtIm">Intermission title</label>
+        <input type="text" id="txtIm" value="Intermission">
+      </div>
+      <div class="row">
+        <label for="txtEnd">End kicker text</label>
+        <input type="text" id="txtEnd" value="Thank You For Watching">
+      </div>
+      <div class="row">
+        <label class="drop" id="dropBrand" for="fBrand" style="flex:1;padding:9px">
+          <input type="file" id="fBrand" accept="image/*">
+          <b>Custom Curtain / Logo Image</b> (optional)
+        </label>
+      </div>
+      <div class="status mute" id="brandName">Using dark cinema background</div>
+      <div class="row" style="margin-top:8px">
+        <label><input type="checkbox" id="leaderOn" checked> 3-2-1 Film Leader &amp; Phone notice</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="schedOn"> Scheduled Auto-Start</label>
+        <input type="time" id="schedTime" value="19:00">
+        <span class="hint">Loops pre-show until start time</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <button class="go" id="go" disabled>▶ Start Show (This Screen)</button>
+    <button class="go sec" id="goDual" disabled>🖥 Open Projector Window (Dual Screen)</button>
+  </div>
+  <div class="keys">
+    <kbd>Space</kbd> play/pause &nbsp; <kbd>F</kbd> fullscreen &nbsp; <kbd>N</kbd> skip clip &nbsp; <kbd>I</kbd> intermission now &nbsp; <kbd>←</kbd><kbd>→</kbd> 10s seek &nbsp; <kbd>Esc</kbd> stop
+  </div>
+</div>
+<footer class="app-footer">
+    <div class="footer-center">claude.ai</div>
+    <div class="footer-right">Izuru chamodya</div>
+  </footer>
+
+<!-- Theatre Stage -->
+<div id="stage" aria-live="polite">
+  <div id="videoWrap">
+    <video id="film" playsinline>
+      <track id="subTrack" kind="subtitles" srclang="en" label="Subtitles" default>
+    </video>
+    <video id="ad" playsinline></video>
+  </div>
+  <audio id="bgm" loop></audio>
+  <audio id="cdAudio" loop></audio>
+
+  <div id="curtain">
+    <div class="scrim"></div>
+    <div class="t" id="cT"></div>
+    <div class="c" id="cC"></div>
+    <div class="d" id="cD"></div>
+  </div>
+
+  <!-- Next-Level After Effects Style Scene (Intro Countdown & Intermission) -->
+  <div id="imScene">
+    <div class="sc-rig" id="scRig">
+      <div class="sc-bg" id="scBg"></div>
+      <div class="sc-rays" id="scRays"></div>
+      <div class="sc-flare" id="scFlare"></div>
+      <canvas id="scFx"></canvas>
+      <div class="sc-leak"></div>
+      <div class="sc-vig"></div>
+      <div class="sc-chars l" id="scL"></div>
+      <div class="sc-chars r" id="scR"></div>
+      <div class="sc-center">
+        <div class="sc-kicker" id="scKicker">NOW PRESENTING</div>
+        <div class="sc-title" id="scTitle">Intermission</div>
+        <div class="sc-ring-wrap">
+          <svg class="sc-svg" viewBox="0 0 300 300">
+            <!-- Outer dashed HUD ring -->
+            <circle class="rot-slow" cx="150" cy="150" r="142" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" stroke-dasharray="6 14"/>
+            <!-- Secondary segmented tech ring -->
+            <circle class="rot-rev" cx="150" cy="150" r="128" fill="none" stroke="var(--ac)" stroke-opacity=".42" stroke-width="2.5" stroke-dasharray="42 24 10 24"/>
+            <!-- Base track -->
+            <circle cx="150" cy="150" r="114" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/>
+            <!-- Dynamic countdown progress ring -->
+            <circle id="scProgress" cx="150" cy="150" r="114" fill="none" stroke="var(--ac)" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="716.28" stroke-dashoffset="0"
+              transform="rotate(-90 150 150)"/>
+          </svg>
+          <div class="sc-timer"><b id="scTimer">0:00</b></div>
+        </div>
+        <div class="sc-sub" id="scSub"></div>
+      </div>
+    </div>
+    <div class="sc-grain"></div>
+    <div class="sc-bar top"></div>
+    <div class="sc-bar bot"></div>
+  </div>
+
+  <div id="leader"><div class="leader-ring"><span id="leaderNum">3</span></div></div>
+
+  <!-- Cinematic End Screen -->
+  <div id="endScreen">
+    <div id="endBg"></div>
+    <div id="endVignette"></div>
+    <div class="end-card">
+      <div class="end-poster-box">
+        <img id="endPosterImg" alt="Film Poster">
+        <div class="end-poster-placeholder" id="endPosterPh">🎬</div>
+      </div>
+      <div class="end-info">
+        <div class="end-kicker" id="endKickerOut">Thank You For Watching</div>
+        <h2 class="end-title" id="endTitleOut">The End</h2>
+        <div class="end-meta" id="endMetaOut"></div>
+        <div class="end-divider"></div>
+        <p class="end-desc" id="endDescOut"></p>
+        <div class="end-foot">Press Esc to return to projection booth</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cd"><small id="cdl">Intermission ends in</small><b id="cdt">0:00</b></div>
+
+  <div id="bar">
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="ctl">
+      <button id="bPlay" title="Play / Pause">▶</button>
+      <button id="bStop" title="Stop show">■</button>
+      <button id="bPrev" title="Back 10s / restart clip">⏮</button>
+      <button id="bSkip" title="Forward 10s / skip clip">⏭</button>
+      <button id="bEject" title="Eject film">⏏</button>
+      <div class="tm"><span id="tcur">00:00:00</span><i>/</i><span id="tdur">00:00:00</span></div>
+      <div class="sp"></div>
+      <label class="vl">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="ph" id="ph"></div>
+    <select id="hudAspect" title="Aspect ratio">
+      <option value="auto">Auto</option>
+      <option value="16-9">16:9</option>
+      <option value="21-9">21:9</option>
+      <option value="4-3">4:3</option>
+      <option value="fill">Fill</option>
+    </select>
+    <button id="bIm">Intermission now</button>
+    <button id="bFs">Fullscreen</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SAVE_KEY='cinema_projector_pro_v3';
+var RING_CIRC=716.28; // 2 * PI * 114
+var isChild=new URLSearchParams(location.search).get('projector')==='1';
+var bc=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('cinema_projector_pro_v3'):null;
+var projWin=null;
+
+var S={
+  film:null, filmDur:0, subUrl:null, bgmUrl:null, brandUrl:null,
+  cdMusicUrl:null, posterUrl:null, themeColor:'#5cc8ff', themeGlow:'rgba(92,200,255,0.28)',
+  pre:[], mid:[], breaks:[2700], firedBreaks:{},
+  imBg:null, imL:[], imR:[]
+};
+var film=$('film'),ad=$('ad'),bgm=$('bgm'),cdAudio=$('cdAudio'),
+    stage=$('stage'),curtain=$('curtain'),leader=$('leader'),endScreen=$('endScreen'),scene=$('imScene');
+var phase='idle',queue=[],qi=0,qDone=null,imEnd=0,tick=null,hideT=null,resumeT=null,imActive=false,schedT=null;
+var introTimer=null,fxRaf=0;
+
+/* ---------- Web Audio Countdown Music Engine ---------- */
+var audioCtx=null, synthTimer=null;
+function ensureAudioCtx(){
+  if(!audioCtx){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC) audioCtx=new AC();
+  }
+  if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume().catch(function(){});
+  return audioCtx;
+}
+function unlockAudio(){
+  ensureAudioCtx();
+  if(S.bgmUrl){
+    try{
+      bgm.src=S.bgmUrl;
+      bgm.volume=0;
+      var p=bgm.play();
+      if(p&&p.then)p.then(function(){bgm.pause();bgm.currentTime=0;}).catch(function(){});
+    }catch(e){}
+  }
+}
+function fadeAudioOut(audioEl, ms, cb){
+  if(!audioEl || audioEl.paused){if(cb)cb();return;}
+  var id=audioEl._afid=(audioEl._afid||0)+1;
+  var startVol=audioEl.volume;
+  var t0=performance.now();
+  (function step(){
+    if(audioEl._afid!==id)return;
+    var k=ms>0?Math.min(1,(performance.now()-t0)/ms):1;
+    audioEl.volume=Math.max(0, startVol*(1-k));
+    if(k<1)setTimeout(step,33);
+    else{
+      try{audioEl.pause();audioEl.currentTime=0;}catch(e){}
+      if(cb)cb();
+    }
+  })();
+}
+function playSynthBeat(isFinal){
+  var ctx=ensureAudioCtx();if(!ctx)return;
+  var now=ctx.currentTime;
+  var vol=getMasterVol(true)*0.45;
+  if(vol<=0)return;
+
+  var osc=ctx.createOscillator(), g=ctx.createGain();
+  osc.type='triangle';
+  osc.frequency.setValueAtTime(isFinal?130.81:65.41, now);
+  osc.frequency.exponentialRampToValueAtTime(isFinal?261.63:49.0, now+0.45);
+  g.gain.setValueAtTime(0.001,now);
+  g.gain.linearRampToValueAtTime(vol*0.9,now+0.04);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.65);
+  osc.connect(g);g.connect(ctx.destination);
+  osc.start(now);osc.stop(now+0.7);
+
+  var ch=ctx.createOscillator(), cg=ctx.createGain();
+  ch.type='sine';
+  ch.frequency.setValueAtTime(isFinal?880:523.25,now);
+  cg.gain.setValueAtTime(0.001,now);
+  cg.gain.linearRampToValueAtTime(vol*0.55,now+0.015);
+  cg.gain.exponentialRampToValueAtTime(0.001,now+(isFinal?0.75:0.32));
+  ch.connect(cg);cg.connect(ctx.destination);
+  ch.start(now);ch.stop(now+(isFinal?0.8:0.35));
+}
+function startCountdownMusic(){
+  if(!$('cdMusicOn').checked)return;
+  var mode=$('cdMusicMode').value;
+  var useFile=(mode==='file'&&S.cdMusicUrl)||(mode==='auto'&&S.cdMusicUrl);
+  stopCountdownMusic(false, 0);
+  if(useFile){
+    cdAudio._afid=(cdAudio._afid||0)+1;
+    cdAudio.src=S.cdMusicUrl;
+    cdAudio.volume=getMasterVol(true);
+    cdAudio.currentTime=0;
+    cdAudio.play().catch(function(){});
+  }else if(mode!=='file'){
+    playSynthBeat(false);
+    synthTimer=setInterval(function(){playSynthBeat(false)},1000);
+  }
+}
+function stopCountdownMusic(playEndChime, fadeDurationMs){
+  if(synthTimer){clearInterval(synthTimer);synthTimer=null}
+  var ms = (typeof fadeDurationMs==='number') ? fadeDurationMs : 0;
+  if(ms>0 && !cdAudio.paused){
+    fadeAudioOut(cdAudio, ms, function(){
+      if(playEndChime&&$('cdMusicOn').checked&&$('cdMusicMode').value!=='file'&&!S.cdMusicUrl){
+        playSynthBeat(true);
+      }
+    });
+  }else{
+    cdAudio._afid=(cdAudio._afid||0)+1;
+    try{cdAudio.pause();cdAudio.currentTime=0}catch(e){}
+    if(playEndChime&&$('cdMusicOn').checked&&$('cdMusicMode').value!=='file'&&!S.cdMusicUrl){
+      playSynthBeat(true);
+    }
+  }
+}
+function startBgm(){
+  if(!S.bgmUrl)return;
+  bgm._afid=(bgm._afid||0)+1;
+  if(bgm.src!==S.bgmUrl)bgm.src=S.bgmUrl;
+  bgm.volume=getMasterVol(true);
+  bgm.currentTime=0;
+  bgm.play().catch(function(err){console.warn('BGM autoplay blocked:',err)});
+}
+function stopBgm(fadeDurationMs){
+  var ms = (typeof fadeDurationMs==='number') ? fadeDurationMs : 0;
+  if(ms>0 && !bgm.paused){
+    fadeAudioOut(bgm, ms);
+  }else{
+    bgm._afid=(bgm._afid||0)+1;
+    try{bgm.pause();bgm.currentTime=0;}catch(e){}
+  }
+}
+$('btnTestCdMusic').onclick=function(){
+  if(S.cdMusicUrl&&$('cdMusicMode').value!=='synth'){
+    if(cdAudio.paused){cdAudio._afid=(cdAudio._afid||0)+1;cdAudio.src=S.cdMusicUrl;cdAudio.volume=getMasterVol(true);cdAudio.play().catch(function(){});this.textContent='■ Stop'}
+    else{stopCountdownMusic();this.textContent='♪ Preview'}
+  }else{
+    playSynthBeat(false);
+  }
+};
+
+/* ---------- Theme Color Extractor from Poster ---------- */
+function extractThemeColor(imgUrl,cb){
+  var img=new Image();
+  img.onload=function(){
+    try{
+      var c=document.createElement('canvas'),ctx=c.getContext('2d');
+      var w=48,h=48;c.width=w;c.height=h;
+      ctx.drawImage(img,0,0,w,h);
+      var data=ctx.getImageData(0,0,w,h).data;
+      var bestR=92,bestG=200,bestB=255,bestScore=-1;
+      for(var i=0;i<data.length;i+=4){
+        var r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+        if(a<180)continue;
+        var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+        var sat=mx===0?0:(mx-mn)/mx;
+        var lum=(r+g+b)/3;
+        if(lum<45||lum>225)continue;
+        var score=sat*2.2+(1-Math.abs(lum-135)/135);
+        if(score>bestScore){bestScore=score;bestR=r;bestG=g;bestB=b}
+      }
+      var lum2=(bestR+bestG+bestB)/3;
+      if(lum2<100){bestR=Math.min(255,bestR+45);bestG=Math.min(255,bestG+45);bestB=Math.min(255,bestB+45)}
+      var hex='#'+[bestR,bestG,bestB].map(function(x){return Math.round(x).toString(16).padStart(2,'0')}).join('');
+      var glow='rgba('+Math.round(bestR)+','+Math.round(bestG)+','+Math.round(bestB)+',0.32)';
+      cb(hex,glow);
+    }catch(e){cb('#5cc8ff','rgba(92,200,255,0.28)')}
+  };
+  img.onerror=function(){cb('#5cc8ff','rgba(92,200,255,0.28)')};
+  img.src=imgUrl;
+}
+function applyEndTheme(){
+  endScreen.style.setProperty('--theme-accent',S.themeColor);
+  endScreen.style.setProperty('--theme-glow',S.themeGlow);
+  $('themeSwatch').style.background=S.themeColor;
+  $('themeHex').textContent=S.themeColor;
+}
+
+/* ---------- Helpers ---------- */
+function fmt(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function hms(t){t=isFinite(t)?Math.max(0,Math.floor(t)):0;return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(function(n){return String(n).padStart(2,'0')}).join(':')}
+function fadeMs(){return Math.max(0,+$('fd').value||0)*1000}
+
+function applyVideoStyle(){
+  var br=+$('bright').value||1, ct=+$('contrast').value||1;
+  var ar=$('aspect').value||'auto';
+  stage.classList.remove('ar-16-9','ar-21-9','ar-4-3','ar-fill');
+  if(ar!=='auto') stage.classList.add('ar-'+ar);
+  $('hudAspect').value=ar;
+  var f='brightness('+br+') contrast('+ct+')';
+  film.style.filter=f; ad.style.filter=f;
+  $('brightV').textContent=Math.round(br*100)+'%';
+  $('contrastV').textContent=Math.round(ct*100)+'%';
+}
+
+function getMasterVol(isAd){
+  var base=isAd?(+$('volAd').value):(+$('volFilm').value);
+  return Math.max(0,Math.min(1,base));
+}
+function applyVol(v,isAd){
+  var o=v._o==null?1:v._o;
+  v.style.opacity=o;
+  v.volume=Math.max(0,Math.min(1,getMasterVol(isAd)*o));
+}
+function fade(v,isAd,to,ms,cb){
+  var from=v._o==null?1:v._o,t0=performance.now(),id=v._fid=(v._fid||0)+1;
+  (function step(){
+    if(v._fid!==id)return;
+    var k=ms>0?Math.min(1,(performance.now()-t0)/ms):1;
+    v._o=from+(to-from)*k;
+    applyVol(v,isAd);
+    if(k<1)setTimeout(step,33);else if(cb)cb();
+  })();
+}
+
+function srtToVtt(srt){
+  return 'WEBVTT\n\n'+srt.replace(/\r+/g,'').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');
+}
+
+/* ---------- LocalStorage Auto-Save ---------- */
+var SAVE_IDS=['imOn','dur','end','pad','fd','volFilm','volAd','aspect','bright','contrast',
+              'txtStart','txtIm','txtEnd','leaderOn','schedOn','schedTime',
+              'cdMusicOn','cdMusicMode','introCdOn','introCdSec',
+              'endTitleInput','endMetaInput','endDescInput',
+              'imSceneOn','imMotion','imCharSize','imParticles','imRays'];
+function saveSettings(){
+  var data={breaks:S.breaks};
+  SAVE_IDS.forEach(function(id){
+    var el=$(id);if(!el)return;
+    data[id]=el.type==='checkbox'?el.checked:el.value;
+  });
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(data))}catch(e){}
+}
+function loadSettings(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+    var data=JSON.parse(raw);
+    SAVE_IDS.forEach(function(id){
+      var el=$(id);if(!el||data[id]===undefined)return;
+      if(el.type==='checkbox')el.checked=!!data[id];else el.value=data[id];
+    });
+    if(Array.isArray(data.breaks))S.breaks=data.breaks;
+  }catch(e){}
+  syncLabels();
+}
+function syncLabels(){
+  $('durv').textContent=$('dur').value+' min';
+  $('volFilmV').textContent=Math.round(+$('volFilm').value*100)+'%';
+  $('volAdV').textContent=Math.round(+$('volAd').value*100)+'%';
+  $('vol').value=$('volFilm').value;
+  applyVideoStyle();
+  renderBreaks();
+}
+SAVE_IDS.forEach(function(id){
+  var el=$(id);if(!el)return;
+  el.addEventListener('input',function(){syncLabels();saveSettings()});
+  el.addEventListener('change',function(){syncLabels();saveSettings()});
+});
+$('btnResetSettings').onclick=function(){
+  localStorage.removeItem(SAVE_KEY);
+  location.reload();
+};
+$('hudAspect').onchange=function(){$('aspect').value=this.value;applyVideoStyle();saveSettings()};
+
+/* ---------- Lists & Breaks ---------- */
+function renderList(key,id){
+  var ul=$(id);ul.innerHTML='';
+  S[key].forEach(function(it,i){
+    var li=document.createElement('li');
+    var n=document.createElement('span');n.className='n';n.textContent=(i+1)+'. '+it.name;li.appendChild(n);
+    [['↑',-1],['↓',1],['✕',0]].forEach(function(b){
+      var bt=document.createElement('button');bt.textContent=b[0];
+      bt.onclick=function(){
+        if(b[1]===0){URL.revokeObjectURL(it.url);S[key].splice(i,1)}
+        else{var j=i+b[1];if(j<0||j>=S[key].length)return;var t=S[key][i];S[key][i]=S[key][j];S[key][j]=t}
+        renderList(key,id);
+      };
+      li.appendChild(bt);
+    });
+    ul.appendChild(li);
+  });
+}
+function renderBreaks(){
+  var box=$('imList');box.innerHTML='';
+  S.breaks.sort(function(a,b){return a-b});
+  if(!S.breaks.length){box.innerHTML='<span class="hint">No intermissions scheduled.</span>';return}
+  S.breaks.forEach(function(sec,idx){
+    var sp=document.createElement('span');sp.className='chip';
+    sp.textContent='Break '+(idx+1)+': '+hms(sec)+' ';
+    var del=document.createElement('button');del.textContent='✕';
+    del.onclick=function(){S.breaks.splice(idx,1);renderBreaks();saveSettings()};
+    sp.appendChild(del);box.appendChild(sp);
+  });
+}
+$('btnAddIm').onclick=function(){
+  var sec=(+$('h').value*3600)+(+$('m').value*60)+(+$('s').value);
+  if(sec>0&&S.breaks.indexOf(sec)===-1){S.breaks.push(sec);renderBreaks();saveSettings()}
+};
+$('btnClearIm').onclick=function(){S.breaks=[];renderBreaks();saveSettings()};
+$('btnAuto50').onclick=function(){
+  if(!S.filmDur)return;
+  var mid=Math.floor(S.filmDur/2);
+  S.breaks=[mid];
+  $('h').value=Math.floor(mid/3600);
+  $('m').value=Math.floor((mid%3600)/60);
+  $('s').value=mid%60;
+  renderBreaks();saveSettings();
+};
+
+/* ---------- File Inputs ---------- */
+function wire(drop,inp,fn){
+  inp.addEventListener('change',function(){
+    if(inp.files&&inp.files.length){fn(inp.files)}
+    inp.value='';
+  });
+  ['dragover','dragenter'].forEach(function(e){
+    drop.addEventListener(e,function(ev){ev.preventDefault();ev.stopPropagation();drop.classList.add('over')});
+  });
+  ['dragleave','drop'].forEach(function(e){
+    drop.addEventListener(e,function(ev){ev.preventDefault();ev.stopPropagation();drop.classList.remove('over')});
+  });
+  drop.addEventListener('drop',function(ev){
+    var dt=ev.dataTransfer;
+    if(dt&&dt.files&&dt.files.length){fn(dt.files)}
+  });
+}
+function addMany(key,id,files){
+  Array.prototype.forEach.call(files,function(f){
+    if(f.type.indexOf('video')===0||/\.(mp4|webm|mkv|mov|m4v|ogv)$/i.test(f.name))
+      S[key].push({name:f.name,url:URL.createObjectURL(f)});
+  });
+  renderList(key,id);
+}
+function setFilm(f){
+  if(!f)return;
+  if(S.film&&S.film.url)URL.revokeObjectURL(S.film.url);
+  S.film={name:f.name,url:URL.createObjectURL(f),size:f.size};
+  S.filmDur=0;
+  var el=$('filmName');
+  el.classList.remove('err');
+  el.textContent='✔ '+f.name+' ('+(f.size/1048576).toFixed(0)+' MB) — reading duration…';
+  $('go').disabled=false;$('goDual').disabled=false;
+  if(!$('endTitleInput').value){
+    $('endTitleInput').value=f.name.replace(/\.[^/.]+$/,'').replace(/[._]+/g,' ').trim();
+  }
+  var probe=document.createElement('video');
+  probe.preload='metadata';probe.muted=true;
+  probe.onloadedmetadata=function(){
+    S.filmDur=probe.duration||0;
+    el.textContent='✔ '+f.name+' ('+(f.size/1048576).toFixed(0)+' MB • '+hms(S.filmDur)+')';
+    $('btnAuto50').disabled=!S.filmDur;
+  };
+  probe.onerror=function(){
+    el.classList.add('err');
+    el.textContent='⚠ Loaded '+f.name+', but this codec/format may not play in your browser (convert MKV to H.264 MP4).';
+    $('btnAuto50').disabled=true;
+  };
+  probe.src=S.film.url;
+}
+wire($('dropFilm'),$('fFilm'),function(f){setFilm(f[0])});
+wire($('dropPre'),$('fPre'),function(f){addMany('pre','lPre',f)});
+wire($('dropMid'),$('fMid'),function(f){addMany('mid','lMid',f)});
+wire($('dropSub'),$('fSub'),function(files){
+  var f=files[0];if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    if(S.subUrl)URL.revokeObjectURL(S.subUrl);
+    var txt=String(reader.result||'');
+    if(/\.srt$/i.test(f.name))txt=srtToVtt(txt);
+    S.subUrl=URL.createObjectURL(new Blob([txt],{type:'text/vtt'}));
+    $('subTrack').src=S.subUrl;
+    $('subName').textContent='✔ Loaded: '+f.name;$('subName').classList.remove('mute');
+  };
+  reader.readAsText(f);
+});
+wire($('dropBgm'),$('fBgm'),function(files){
+  var f=files[0];if(!f)return;
+  if(S.bgmUrl)URL.revokeObjectURL(S.bgmUrl);
+  S.bgmUrl=URL.createObjectURL(f);bgm.src=S.bgmUrl;
+  $('bgmName').textContent='✔ BGM: '+f.name;$('bgmName').classList.remove('mute');
+});
+wire($('dropCdMusic'),$('fCdMusic'),function(files){
+  var f=files[0];if(!f)return;
+  if(S.cdMusicUrl)URL.revokeObjectURL(S.cdMusicUrl);
+  S.cdMusicUrl=URL.createObjectURL(f);cdAudio.src=S.cdMusicUrl;
+  $('cdMusicName').textContent='✔ Countdown music: '+f.name;$('cdMusicName').classList.remove('mute');
+});
+wire($('dropBrand'),$('fBrand'),function(files){
+  var f=files[0];if(!f)return;
+  if(S.brandUrl)URL.revokeObjectURL(S.brandUrl);
+  S.brandUrl=URL.createObjectURL(f);
+  curtain.style.backgroundImage='url("'+S.brandUrl+'")';
+  $('brandName').textContent='✔ Curtain image: '+f.name;$('brandName').classList.remove('mute');
+});
+wire($('dropPoster'),$('fPoster'),function(files){
+  var f=files[0];if(!f)return;
+  if(S.posterUrl)URL.revokeObjectURL(S.posterUrl);
+  S.posterUrl=URL.createObjectURL(f);
+  $('posterThumb').src=S.posterUrl;$('posterThumb').style.display='block';
+  $('posterName').textContent='✔ Poster: '+f.name;$('posterName').classList.remove('mute');
+  extractThemeColor(S.posterUrl,function(hex,glow){
+    S.themeColor=hex;S.themeGlow=glow;applyEndTheme();
+  });
+});
+
+/* ---------- Next-Level Cinematic Scene (Intro + Intermission) ---------- */
+function addImgs(key,id,files){
+  Array.prototype.forEach.call(files,function(f){
+    if(f.type.indexOf('image')===0)S[key].push({name:f.name,url:URL.createObjectURL(f)});
+  });
+  renderList(key,id);
+}
+wire($('dropImL'),$('fImL'),function(f){addImgs('imL','lImL',f)});
+wire($('dropImR'),$('fImR'),function(f){addImgs('imR','lImR',f)});
+wire($('dropImBg'),$('fImBg'),function(files){
+  var f=files[0];if(!f)return;
+  if(S.imBg)URL.revokeObjectURL(S.imBg);
+  S.imBg=URL.createObjectURL(f);
+  $('imBgName').textContent='✔ '+f.name;$('imBgName').classList.remove('mute');
+});
+function sceneEnabled(){return $('imSceneOn').checked}
+function buildScene(kicker,title,sub){
+  var bg=S.imBg||S.posterUrl||S.brandUrl;
+  $('scBg').style.backgroundImage=bg?'url("'+bg+'")':'radial-gradient(circle at 50% 40%,'+S.themeColor+'44,#05070d 70%)';
+  scene.style.setProperty('--ac',S.themeColor);
+  scene.style.setProperty('--mo',$('imMotion').value);
+  scene.style.setProperty('--cs',$('imCharSize').value+'vh');
+  var showRays=$('imRays').checked;
+  $('scRays').style.display=showRays?'block':'none';
+  $('scFlare').style.display=showRays?'block':'none';
+  [['scL',S.imL],['scR',S.imR]].forEach(function(p){
+    var box=$(p[0]);box.innerHTML='';
+    p[1].forEach(function(c,i){
+      var w=document.createElement('div');w.className='ch';w.style.animationDelay=(i*0.22)+'s';
+      var im=document.createElement('img');im.src=c.url;im.alt='';im.style.animationDelay=(-i*1.3)+'s';
+      w.appendChild(im);box.appendChild(w);
+    });
+  });
+  $('scKicker').textContent=kicker||'INTERMISSION';
+  $('scTitle').textContent=title||$('txtIm').value;
+  $('scSub').textContent=sub||'The film will resume shortly';
+}
+function setRingProgress(frac){
+  var p=Math.max(0,Math.min(1,frac));
+  $('scProgress').style.strokeDashoffset=String(RING_CIRC*(1-p));
+}
+function startFx(){
+  cancelAnimationFrame(fxRaf);
+  var cv=$('scFx'),cx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  function mk(init){
+    var depth=Math.random()*0.9+0.35;
+    return{
+      x:Math.random()*cv.width,y:init?Math.random()*cv.height:cv.height+12,
+      r:(Math.random()*2.4+0.6)*depth,vy:(Math.random()*0.85+0.28)*depth,
+      vx:(Math.random()-0.5)*0.45,ph:Math.random()*6.28,a:(Math.random()*0.55+0.25)*depth,d:depth
+    };
+  }
+  var parts=[],n=$('imParticles').checked?115:0;
+  for(var i=0;i<n;i++)parts.push(mk(true));
+  (function loop(){
+    fxRaf=requestAnimationFrame(loop);
+    cx.clearRect(0,0,cv.width,cv.height);
+    cx.globalCompositeOperation='lighter';
+    var mo=+$('imMotion').value;
+    parts.forEach(function(p){
+      p.ph+=0.022;p.y-=p.vy*mo*1.5;p.x+=p.vx+Math.sin(p.ph)*0.45*mo;
+      if(p.y<-14)Object.assign(p,mk(false));
+      cx.fillStyle=S.themeColor;
+      cx.globalAlpha=p.a*0.24;cx.beginPath();cx.arc(p.x,p.y,p.r*4.2,0,6.283);cx.fill();
+      cx.globalAlpha=p.a;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();
+    });
+  })();
+}
+// Mouse 3D parallax camera rig inside scene
+stage.addEventListener('mousemove',function(e){
+  if(!scene.classList.contains('show'))return;
+  var mo=+$('imMotion').value;
+  var nx=(e.clientX/innerWidth-0.5)*2;
+  var ny=(e.clientY/innerHeight-0.5)*2;
+  var rig=$('scRig');
+  rig.style.setProperty('--px',(-nx*14*mo)+'px');
+  rig.style.setProperty('--py',(-ny*10*mo)+'px');
+  rig.style.setProperty('--rx',(nx*2.2*mo)+'deg');
+  rig.style.setProperty('--ry',(-ny*1.8*mo)+'deg');
+});
+
+function startScene(t,kicker,title,sub,frac){
+  buildScene(kicker,title,sub);
+  $('scTimer').textContent=t;
+  setRingProgress(frac==null?1:frac);
+  showLayer('scene');startFx();
+  $('cd').style.display='none';
+}
+function stopScene(){cancelAnimationFrame(fxRaf)}
+
+$('btnPreviewScene').onclick=function(){
+  stage.classList.add('on');poke();scene._o=1;scene.style.opacity=1;
+  startScene('5:00','INTERMISSION',$('txtIm').value,'The film will resume shortly',0.78);
+  startBgm();
+  label('Preview: Intermission Scene');
+};
+$('btnPreviewIntro').onclick=function(){
+  stage.classList.add('on');poke();scene._o=1;scene.style.opacity=1;
+  var total=Math.max(3,+$('introCdSec').value||10),left=total;
+  var fallback=S.film?S.film.name.replace(/\.[^/.]+$/,'').replace(/[._]+/g,' '):$('txtStart').value;
+  var title=$('endTitleInput').value.trim()||fallback;
+  startScene(fmt(left),'NOW PRESENTING',title,'Feature presentation begins shortly',1);
+  startCountdownMusic();
+  clearInterval(introTimer);
+  introTimer=setInterval(function(){
+    left--;
+    if(left<=0){
+      clearInterval(introTimer);
+      stopCountdownMusic(true, Math.max(1200, fadeMs()));
+      setRingProgress(0);$('scTimer').textContent='0:00';
+      return;
+    }
+    $('scTimer').textContent=fmt(left);
+    setRingProgress(left/total);
+  },1000);
+};
+
+/* ---------- Stage Helpers ---------- */
+function showLayer(which){
+  film.classList.toggle('show',which==='film');
+  ad.classList.toggle('show',which==='ad');
+  curtain.classList.toggle('show',which==='curtain');
+  leader.classList.toggle('show',which==='leader');
+  endScreen.classList.toggle('show',which==='end');
+  scene.classList.toggle('show',which==='scene');
+}
+function label(t){$('ph').textContent=t}
+function curtainMsg(t,c,d){
+  $('cT').textContent=t||'';$('cC').textContent=c||'';$('cD').textContent=d||'';
+  showLayer('curtain');
+}
+function showCinematicEnd(){
+  phase='end';applyEndTheme();
+  $('endKickerOut').textContent=$('txtEnd').value||'Thank You For Watching';
+  var fallbackTitle=S.film?S.film.name.replace(/\.[^/.]+$/,'').replace(/[._]+/g,' '):'The End';
+  $('endTitleOut').textContent=$('endTitleInput').value.trim()||fallbackTitle;
+  var meta=$('endMetaInput').value.trim();
+  $('endMetaOut').textContent=meta;$('endMetaOut').style.display=meta?'block':'none';
+  $('endDescOut').textContent=$('endDescInput').value.trim()||'We hope you enjoyed the screening.';
+  if(S.posterUrl){
+    $('endPosterImg').src=S.posterUrl;$('endPosterImg').style.display='block';
+    $('endPosterPh').style.display='none';$('endBg').style.backgroundImage='url("'+S.posterUrl+'")';
+  }else{
+    $('endPosterImg').style.display='none';$('endPosterPh').style.display='flex';
+    $('endBg').style.backgroundImage='radial-gradient(circle at 30% 40%, '+S.themeColor+'33, #05070d 75%)';
+  }
+  showLayer('end');label('Show finished');
+}
+$('btnPreviewEnd').onclick=function(){stage.classList.add('on');poke();showCinematicEnd()};
+
+function poke(){
+  stage.classList.add('ui');clearTimeout(hideT);
+  hideT=setTimeout(function(){stage.classList.remove('ui')},3000);
+}
+stage.addEventListener('mousemove',poke);stage.addEventListener('touchstart',poke);
+
+/* ---------- Queue ---------- */
+function playQueue(list,done){
+  queue=list.slice();qi=0;qDone=done;
+  if(!queue.length){done();return}
+  playClip();
+}
+function playClip(){
+  var it=queue[qi];ad.src=it.url;ad.loop=false;applyVol(ad,true);showLayer('ad');
+  label((phase==='pre'?'Pre-show: ':'Intermission: ')+it.name);
+  ad.play().catch(function(){});
+}
+ad.onended=function(){
+  if(phase==='pre'){
+    if($('schedOn').checked&&!schedTimeReached()){
+      qi=(qi+1)%queue.length;playClip();return;
+    }
+    qi++;if(qi>=queue.length)qDone();else playClip();
+  }else if(phase==='mid'){
+    var over=Date.now()>=imEnd;
+    if(over&&$('end').value==='clip'){endIntermission();return}
+    qi=(qi+1)%queue.length;playClip();
+  }
+};
+ad.onerror=function(){if(phase==='pre'||phase==='mid')ad.onended()};
+
+/* ---------- Scheduled Auto-Start ---------- */
+function schedTimeReached(){
+  if(!$('schedOn').checked)return true;
+  var parts=($('schedTime').value||'19:00').split(':');
+  var now=new Date(),target=new Date();
+  target.setHours(+parts[0],+parts[1],0,0);
+  return now.getTime()>=target.getTime();
+}
+function startScheduleLoop(){
+  clearInterval(schedT);
+  schedT=setInterval(function(){
+    if(phase==='pre'&&$('schedOn').checked&&schedTimeReached()){
+      clearInterval(schedT);
+      if(!S.pre.length)beginFilmIntro();
+    }
+  },1000);
+}
+
+/* ---------- Film Intro (Pre-Film Cinematic Countdown + Leader) ---------- */
+function beginFilmIntro(){
+  clearInterval(schedT);
+  if($('introCdOn').checked){
+    phase='intro';
+    var total=Math.max(3,+$('introCdSec').value||10);
+    var endTs=Date.now()+total*1000;
+    var fallback=S.film?S.film.name.replace(/\.[^/.]+$/,'').replace(/[._]+/g,' '):$('txtStart').value;
+    var title=$('endTitleInput').value.trim()||fallback;
+    scene._o=0;applyVol(scene,true);
+    startScene(fmt(total),'NOW PRESENTING',title,'Please silence your mobile phones',1);
+    label('Intro Countdown');
+    startCountdownMusic();
+    fade(scene,true,1,fadeMs());
+    clearInterval(introTimer);
+    introTimer=setInterval(function(){
+      if(phase!=='intro'){clearInterval(introTimer);return}
+      var left=(endTs-Date.now())/1000;
+      if(left<=0){
+        clearInterval(introTimer);
+        var fMs=Math.max(1500, fadeMs());
+        stopCountdownMusic(true, fMs);
+        fade(scene,true,0,Math.min(700, fMs),function(){
+          stopScene();scene._o=1;scene.style.opacity=1;
+          runLeaderThenFilm();
+        });
+      }else{
+        $('scTimer').textContent=fmt(left);
+        setRingProgress(left/total);
+      }
+    },200);
+    return;
+  }
+  runLeaderThenFilm();
+}
+function runLeaderThenFilm(){
+  if(!$('leaderOn').checked){startFilm();return}
+  phase='leader';
+  var n=3;showLayer('leader');$('leaderNum').textContent=n;
+  startCountdownMusic();
+  var lt=setInterval(function(){
+    if(phase!=='leader'){clearInterval(lt);stopCountdownMusic();return}
+    n--;
+    if(n<=0){clearInterval(lt);stopCountdownMusic(true, 1000);startFilm()}
+    else $('leaderNum').textContent=n;
+  },1000);
+}
+function startFilm(){
+  phase='film';ad.pause();ad.removeAttribute('src');stopBgm();stopScene();
+  film.src=S.film.url;
+  if(S.subUrl)$('subTrack').src=S.subUrl;
+  else $('subTrack').removeAttribute('src');
+  applyVol(film,false);showLayer('film');label('Film: '+S.film.name);
+  film.play().catch(function(){curtainMsg('Press Play','','Press Space to start')});
+}
+film.ontimeupdate=function(){
+  if(phase!=='film'||!$('imOn').checked)return;
+  for(var i=0;i<S.breaks.length;i++){
+    var bt=S.breaks[i];
+    if(!S.firedBreaks[bt]&&film.currentTime>=bt&&film.currentTime<bt+5){
+      S.firedBreaks[bt]=true;
+      startIntermission();
+      break;
+    }
+  }
+};
+film.onended=function(){
+  if(phase!=='film')return;
+  showCinematicEnd();
+};
+
+/* ---------- Intermission ---------- */
+var imTotalMs=300000;
+function startIntermission(){
+  if(imActive)return;imActive=true;phase='fadeout';label('Intermission starting…');
+  fade(film,false,0,fadeMs(),function(){if(phase!=='fadeout')return;film.pause();beginIntermission()});
+}
+function beginIntermission(){
+  film.pause();phase='mid';
+  imTotalMs=(+$('dur').value)*60000;
+  imEnd=Date.now()+imTotalMs;
+  $('cd').style.display='block';
+  clearInterval(tick);tick=setInterval(upd,200);upd();
+  startBgm();
+  if(S.mid.length){
+    ad._o=0;applyVol(ad,true);playQueue(S.mid,function(){});fade(ad,true,1,fadeMs());
+  }else if(sceneEnabled()){
+    scene._o=0;applyVol(scene,true);
+    startScene(fmt(imTotalMs/1000),'INTERMISSION',$('txtIm').value,'The film will resume shortly',1);
+    label('Intermission');
+    fade(scene,true,1,fadeMs());
+  }else{
+    curtain._o=0;curtainMsg($('txtIm').value,fmt(imTotalMs/1000),'The film will resume shortly');
+    fade(curtain,true,1,fadeMs());
+  }
+}
+function upd(){
+  var leftMs=imEnd-Date.now();
+  var left=leftMs/1000;
+  $('cdt').textContent=fmt(left);
+  if(phase==='mid'){
+    $('scTimer').textContent=fmt(left);
+    setRingProgress(leftMs/imTotalMs);
+    if(!S.mid.length)$('cC').textContent=fmt(left);
+    if(left<=0&&(!S.mid.length||$('end').value==='cut'))endIntermission();
+  }
+}
+function endIntermission(){
+  if(phase!=='mid')return;
+  clearInterval(tick);$('cd').style.display='none';phase='fadeend';
+  var fMs=Math.max(1500, fadeMs());
+  stopBgm(fMs);
+  var fel=S.mid.length?ad:(sceneEnabled()?scene:curtain);
+  fade(fel,true,0,fMs,function(){
+    if(phase!=='fadeend')return;
+    ad.pause();stopScene();scene._o=1;scene.style.opacity=1;ad._o=1;applyVol(ad,true);curtain._o=1;curtain.style.opacity=1;
+    phase='resume';resumeCount();
+  });
+}
+function resumeCount(){
+  var n=+$('pad').value;
+  if(n>0)startCountdownMusic();
+  (function step(){
+    if(phase!=='resume'){stopCountdownMusic();return}
+    if(n<=0){
+      stopCountdownMusic(true, Math.max(1200, fadeMs()));
+      imActive=false;phase='film';film._o=0;applyVol(film,false);showLayer('film');
+      fade(film,false,1,fadeMs());label('Film: '+S.film.name);
+      film.play().catch(function(){});return;
+    }
+    curtainMsg('The film resumes in',String(n),'');label('Intermission over');
+    n--;resumeT=setTimeout(step,1000);
+  })();
+}
+
+/* ---------- Show Control ---------- */
+function startShow(){
+  if(!S.film)return;
+  unlockAudio();
+  S.firedBreaks={};imActive=false;
+  stage.classList.add('on');poke();applyVideoStyle();
+  var el=stage.requestFullscreen||stage.webkitRequestFullscreen;if(el)try{el.call(stage)}catch(e){}
+  film._o=1;ad._o=1;applyVol(film,false);applyVol(ad,true);
+  phase='pre';
+  if($('schedOn').checked&&!schedTimeReached()){
+    startScheduleLoop();
+    if(S.pre.length)playQueue(S.pre,beginFilmIntro);
+    else curtainMsg($('txtStart').value,'Scheduled: '+$('schedTime').value,'Waiting for start time…');
+  }else if(S.pre.length){
+    playQueue(S.pre,beginFilmIntro);
+  }else{
+    beginFilmIntro();
+  }
+}
+function stopShow(){
+  phase='idle';clearInterval(tick);clearTimeout(resumeT);clearInterval(schedT);clearInterval(introTimer);
+  film.pause();stopScene();ad.pause();stopBgm();stopCountdownMusic();
+  $('cd').style.display='none';imActive=false;stage.classList.remove('on');
+  if(document.fullscreenElement)document.exitFullscreen();
+}
+function skipClip(){
+  if(phase==='intro'){
+    clearInterval(introTimer);stopCountdownMusic(true, 800);stopScene();runLeaderThenFilm();return;
+  }
+  if(phase==='pre'||phase==='mid'){
+    if(phase==='mid'&&Date.now()>=imEnd&&$('end').value==='clip'){endIntermission();return}
+    ad.onended();
+  }
+}
+function fs(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else{var el=stage.requestFullscreen||stage.webkitRequestFullscreen;if(el)el.call(stage)}
+}
+function togglePlay(){
+  var v=phase==='film'?film:(phase==='pre'||phase==='mid')?ad:null;
+  if(v){v.paused?v.play():v.pause()}
+}
+
+/* ---------- Dual Screen / BroadcastChannel ---------- */
+$('goDual').onclick=function(){
+  if(!S.film)return;
+  if(!projWin||projWin.closed){
+    projWin=window.open(location.pathname+'?projector=1','CinemaProjectorOut','width=1280,height=720');
+  }
+  $('boothStatus').classList.add('on');
+  setTimeout(function(){
+    if(bc)bc.postMessage({type:'loadAndStart',state:{
+      film:S.film,subUrl:S.subUrl,bgmUrl:S.bgmUrl,brandUrl:S.brandUrl,
+      cdMusicUrl:S.cdMusicUrl,posterUrl:S.posterUrl,
+      themeColor:S.themeColor,themeGlow:S.themeGlow,
+      pre:S.pre,mid:S.mid,breaks:S.breaks,
+      imOn:$('imOn').checked,dur:$('dur').value,end:$('end').value,
+      pad:$('pad').value,fd:$('fd').value,volFilm:$('volFilm').value,
+      volAd:$('volAd').value,aspect:$('aspect').value,bright:$('bright').value,
+      contrast:$('contrast').value,txtStart:$('txtStart').value,
+      txtIm:$('txtIm').value,txtEnd:$('txtEnd').value,leaderOn:$('leaderOn').checked,
+      cdMusicOn:$('cdMusicOn').checked,cdMusicMode:$('cdMusicMode').value,
+      introCdOn:$('introCdOn').checked,introCdSec:$('introCdSec').value,
+      endTitleInput:$('endTitleInput').value,endMetaInput:$('endMetaInput').value,
+      endDescInput:$('endDescInput').value,
+      imBg:S.imBg,imL:S.imL,imR:S.imR,imSceneOn:$('imSceneOn').checked,
+      imMotion:$('imMotion').value,imCharSize:$('imCharSize').value,
+      imParticles:$('imParticles').checked,imRays:$('imRays').checked
+    }});
+  },900);
+};
+$('rPlay').onclick=function(){if(bc)bc.postMessage({type:'cmd',cmd:'play'})};
+$('rIm').onclick=function(){if(bc)bc.postMessage({type:'cmd',cmd:'im'})};
+$('rSkip').onclick=function(){if(bc)bc.postMessage({type:'cmd',cmd:'skip'})};
+$('rStop').onclick=function(){if(bc)bc.postMessage({type:'cmd',cmd:'stop'})};
+
+if(bc){
+  bc.onmessage=function(e){
+    var m=e.data||{};
+    if(isChild&&m.type==='loadAndStart'){
+      var st=m.state;
+      S.film=st.film;S.subUrl=st.subUrl;S.bgmUrl=st.bgmUrl;S.brandUrl=st.brandUrl;
+      S.cdMusicUrl=st.cdMusicUrl;S.posterUrl=st.posterUrl;
+      S.themeColor=st.themeColor||'#5cc8ff';S.themeGlow=st.themeGlow||'rgba(92,200,255,0.28)';
+      S.pre=st.pre;S.mid=st.mid;S.breaks=st.breaks;
+      S.imBg=st.imBg;S.imL=st.imL||[];S.imR=st.imR||[];
+      $('imSceneOn').checked=!!st.imSceneOn;$('imParticles').checked=!!st.imParticles;$('imRays').checked=!!st.imRays;
+      $('imMotion').value=st.imMotion;$('imCharSize').value=st.imCharSize;
+      $('introCdOn').checked=!!st.introCdOn;$('introCdSec').value=st.introCdSec||10;
+      if(S.bgmUrl)bgm.src=S.bgmUrl;
+      if(S.cdMusicUrl)cdAudio.src=S.cdMusicUrl;
+      if(S.brandUrl)curtain.style.backgroundImage='url("'+S.brandUrl+'")';
+      ['dur','end','pad','fd','volFilm','volAd','aspect','bright','contrast',
+       'txtStart','txtIm','txtEnd','cdMusicMode','endTitleInput','endMetaInput','endDescInput']
+       .forEach(function(id){if(st[id]!==undefined)$(id).value=st[id]});
+      $('imOn').checked=!!st.imOn;$('leaderOn').checked=!!st.leaderOn;$('cdMusicOn').checked=!!st.cdMusicOn;
+      syncLabels();applyEndTheme();startShow();
+    }else if(isChild&&m.type==='cmd'){
+      if(m.cmd==='play')togglePlay();
+      if(m.cmd==='im'&&phase==='film')startIntermission();
+      if(m.cmd==='skip')skipClip();
+      if(m.cmd==='stop')stopShow();
+    }else if(!isChild&&m.type==='status'){
+      $('remotePhase').textContent=m.phase;
+      $('remoteTime').textContent=m.time;
+    }
+  };
+}
+
+/* ---------- UI Events ---------- */
+$('go').onclick=startShow;
+$('bStop').onclick=stopShow;
+$('bSkip').onclick=function(){if(phase==='film')film.currentTime+=10;else skipClip()};
+$('bPrev').onclick=function(){if(phase==='film')film.currentTime=Math.max(0,film.currentTime-10);else if(phase==='pre'||phase==='mid')ad.currentTime=0};
+$('bPlay').onclick=togglePlay;
+$('bEject').onclick=function(){stopShow();$('fFilm').click()};
+$('bFs').onclick=fs;
+$('bIm').onclick=function(){if(phase==='film')startIntermission()};
+$('vol').oninput=function(){
+  if(phase==='film'){$('volFilm').value=this.value;applyVol(film,false)}
+  else{$('volAd').value=this.value;applyVol(ad,true);bgm.volume=getMasterVol(true);}
+  syncLabels();saveSettings();
+};
+
+var seek=$('seek'),dragging=false;
+seek.onpointerdown=function(){dragging=true};
+seek.onpointerup=function(){dragging=false};
+seek.oninput=function(){if(phase==='film'&&film.duration)film.currentTime=seek.value/1000*film.duration};
+seek.onchange=function(){dragging=false;seek.blur()};
+
+setInterval(function(){
+  if(!stage.classList.contains('on'))return;
+  var v=(phase==='film'||phase==='end')?film:ad,d=v.duration||0;
+  var tStr=hms(v.currentTime)+' / '+hms(d);
+  $('tcur').textContent=hms(v.currentTime);$('tdur').textContent=hms(d);
+  if(!dragging)seek.value=d?v.currentTime/d*1000:0;
+  seek.disabled=(phase!=='film');
+  $('bPlay').textContent=v.paused?'▶':'⏸';
+  if(isChild&&bc)bc.postMessage({type:'status',phase:phase,time:tStr});
+},250);
+
+document.addEventListener('keydown',function(e){
+  if(!stage.classList.contains('on'))return;
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&e.key!=='Escape')return;
+  poke();var k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();togglePlay()}
+  else if(k==='f')fs();
+  else if(k==='n')skipClip();
+  else if(k==='i'&&phase==='film')startIntermission();
+  else if(k==='arrowright'&&phase==='film')film.currentTime+=10;
+  else if(k==='arrowleft'&&phase==='film')film.currentTime=Math.max(0,film.currentTime-10);
+  else if(k==='escape')stopShow();
+});
+
+loadSettings();
+if(isChild){
+  $('setup').style.display='none';
+  curtainMsg('Projector Output Ready','','Waiting for main control panel…');
+  stage.classList.add('on');
+}
+})();
+</script>
+</body>
+</html>
